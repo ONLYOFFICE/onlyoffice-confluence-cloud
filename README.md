@@ -44,25 +44,34 @@ To install **Enterprise Edition**, follow instructions [here](https://helpcenter
 
 Community Edition vs Enterprise Edition comparison can be found [here](#onlyoffice-docs-editions).
 
-Alternatively, you can opt for **ONLYOFFICE Docs Cloud** which doesn't require downloading and installation. To get ONLYOFFICE Docs Cloud, get started [here](https://www.onlyoffice.com/docs-registration).
+Alternatively, you can opt for **ONLYOFFICE Docs Connect** which doesn't require downloading and installation. To get ONLYOFFICE Docs Connect, get started [here](https://www.onlyoffice.com/signup?referer=confluence-cloud).
 
 ## App configuration ⚙️
 
-Administrators can configure ONLYOFFICE app via the **Manage Apps** section in Confluence Cloud (Apps -> Manage Apps -> ONLYOFFICE -> Configure). On the configuration page, set up:
+Administrators can configure ONLYOFFICE app in Atlassian Administration: go to **Connected apps**, find **ONLYOFFICE Connector for Confluence**, click **•••** and select **Configure**. On the configuration page, set up:
 
-* **Document Editing Service Address**: The URL of the installed ONLYOFFICE Docs (Document Server).
+* **ONLYOFFICE Docs address**: The URL of the installed ONLYOFFICE Docs (Document Server).
 
-* **Secret key**: Enables JWT to protect your documents from unauthorized access (further information can be found [here](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/)).
+* **ONLYOFFICE Docs secret key**: Enables JWT to protect your documents from unauthorized access (further information can be found [here](https://api.onlyoffice.com/docs/docs-api/additional-api/signature/)). Use the same secret key as in the ONLYOFFICE Docs config file.
 
-* **JWT Header**: Name of the header to pass the JWT in, if you use a custom header in your server
+* **Authorization header**: Name of the header to pass the JWT in, if you use a custom header in your server. Leave blank to use the default header.
+
+To try the app without your own server, check **Connect to demo ONLYOFFICE Docs server**. The demo server is a public test server available for 30 days; please do not use it for private sensitive data.
 
 ## App usage
 
-In the Pages module, you can attach files to the created pages: open the right context menu, click on the Attachments item and upload a file from the device.
+The app adds two entry points to Confluence Cloud:
 
-The uploaded file will appear in the Attachments list. To launch the editor, click **Edit in ONLYOFFICE**. The file opens in the same window. The changes made are saved in the same file.
+* **ONLYOFFICE space page**: In the space sidebar, open **Space apps** -> **ONLYOFFICE**. The page shows the pages and blog posts of the space with their attachments. Use the search field to find content by title.
+* **ONLYOFFICE on a page or blog post**: Click **•••** in the top right corner and select **Apps** -> **ONLYOFFICE**. The dialog lists the attachments of the current page or blog post.
 
-> Note: If a file is not supported by ONLYOFFICE, the app will show an error message.
+To work with an attachment, click **•••** in its row:
+
+* **Edit** opens the file in ONLYOFFICE Docs in a new browser tab. The changes made are saved in the same attachment. Users who can only read the attachment see **View** instead.
+* **Download** downloads the file.
+* **Delete** deletes the attachment.
+
+To create a new file, open a page or blog post (on the space page, click it in the list), click **Create** and choose **Document**, **Spreadsheet**, **Presentation**, or **PDF Form**. The new file is added to the page as an attachment.
 
 ## ONLYOFFICE Docs editions
 
