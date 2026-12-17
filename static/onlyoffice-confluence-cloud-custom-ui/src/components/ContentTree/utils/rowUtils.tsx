@@ -120,22 +120,17 @@ export const buildContentTreeRows = (
   const { getDocumentType, isEditable, isViewable } = useFormats(formats);
 
   const onClickOnTitle = (entity: Content) => {
-    if (entity.type === "attachment") {
-      onClickEdit(entity);
-    } else {
+    if (entity.type !== "attachment") {
       onChangeParentId(entity.id);
+    } else if (editCondition(entity) || viewCondition(entity)) {
+      onClickOpen(entity);
     }
   };
 
-  const onClickEdit = (entity: Content) => {
+  const onClickOpen = (entity: Content) => {
     if (parentId) {
       router.open(
-        getEditorPageUrl(
-          appContext.appId,
-          appContext.environmentId,
-          parentId,
-          entity.id,
-        ),
+        getEditorPageUrl(appContext.installationId, parentId, entity.id),
       );
     }
   };
@@ -219,11 +214,7 @@ export const buildContentTreeRows = (
       return value.operation === "read" && value.targetType === "attachment";
     });
 
-    const editPermission = entity.operations.some((value) => {
-      return value.operation === "update" && value.targetType === "attachment";
-    });
-
-    return viewPermission && !editPermission && isViewable(entity.title);
+    return viewPermission && !editCondition(entity) && isViewable(entity.title);
   };
 
   const downloadCondition = (entity: Content) => {
@@ -311,12 +302,12 @@ export const buildContentTreeRows = (
             >
               <DropdownItemGroup>
                 {editCondition(entity) && (
-                  <DropdownItem onClick={() => onClickEdit(entity)}>
+                  <DropdownItem onClick={() => onClickOpen(entity)}>
                     {t("component.content-tree.actions.edit")}
                   </DropdownItem>
                 )}
                 {viewCondition(entity) && (
-                  <DropdownItem onClick={() => onClickEdit(entity)}>
+                  <DropdownItem onClick={() => onClickOpen(entity)}>
                     {t("component.content-tree.actions.view")}
                   </DropdownItem>
                 )}

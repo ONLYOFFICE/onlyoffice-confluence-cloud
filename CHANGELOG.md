@@ -1,5 +1,14 @@
 # Change Log
 
+## 2.2.0
+## Changed
+- updated dependencies to fix security vulnerabilities (undici, lodash, markdown-it, vite and others)
+- settings page banner promotes ONLYOFFICE Docs Connect instead of the discontinued ONLYOFFICE Docs Cloud
+
+## Fixed
+- "App loading error" when opening attachments in the editor: the editor page is migrated from the removed `confluence:fullPage` module to `global:fullPage`
+- the View action is missing for attachments in view-only formats (doc, odt, txt and others) when the user has edit permission; clicking the file name opens an attachment only if Edit or View is available for it
+
 ## 2.1.0
 ## Added
 - new empty file templates
